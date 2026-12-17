@@ -90,7 +90,7 @@ def main():
             jobs.append((h, eid, db.loc[eid, "filename_lr"]))
     print(f"{len(jobs)} of them have a PTB-XL id with a label")
     if not jobs:
-        raise SystemExit("No D0 records found. Check that the D0 folder is inside --src, then send Claude a screenshot.")
+        raise SystemExit("No D0 records found. Check that the D0 folder is inside --src, then check the folder layout.")
 
     with Pool() as pool:
         checks = pool.map(check_record, jobs, chunksize=8)
@@ -102,7 +102,7 @@ def main():
     good = [(h, e) for h, e, c in checks if c >= a.min_corr]
     print(f"signal check: {len(good)}/{len(checks)} records match PTB-XL (median correlation {np.nanmedian(corr):.3f})")
     if len(good) < 0.5 * len(checks):
-        raise SystemExit("Most records did not match PTB-XL. Send Claude this output and one .hea file.")
+        raise SystemExit("Most records did not match PTB-XL. Check that the D0 records are PTB-XL ids.")
 
     REAL.mkdir(parents=True, exist_ok=True)
     rows, work = [], []
