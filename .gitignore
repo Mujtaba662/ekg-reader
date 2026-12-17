@@ -1,0 +1,7 @@
+# datasets are huge and have their own licenses: download them, don't commit them
+data/
+# checkpoints and exports (the website has its own copy of the model)
+outputs/
+__pycache__/
+*.pyc
+.idea/
